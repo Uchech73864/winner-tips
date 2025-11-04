@@ -12,7 +12,7 @@ document.addEventListener("click", function(e) {
 
         // Initialize Paystack
         let handler = PaystackPop.setup({
-            key: "pk_test_17f90f7078f6c362b8d9f8512306ff813abf4f70", // replace with your own public key
+            key: "pk_live_6dc3951286d5c2e0f458ac4a51f207b29814efa0", // replace with your own public key
             email: "user@example.com",
             amount: amount * 100, // convert to kobo
             currency: "NGN",
