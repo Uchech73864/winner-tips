@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Winner Tips</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    body {
+      background: #111;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    h2 { color: gold; text-align: center; margin-bottom: 20px; }
+    form {
+      background: #222;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 500px;
+      margin: auto;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 5px;
+    }
+    input { background: #333; color: #fff; }
+    button {
+      background: gold;
+      color: #222;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: #fff700; }
+    #message {
+      text-align: center;
+      margin-top: 10px;
+      color: lightgreen;
+    }
+  </style>
+</head>
+<body>
+
+ <h2>Admin Dashboard - Manage VIP Bet Codes</h2>
+
+<form id="betForm">
+  <input type="text" name="plan_name" placeholder="Plan Name" required>
+  <input type="text" name="odds" placeholder="Odds" required>
+  <input type="text" name="price" placeholder="Price (₦)" required>
+  <input type="text" name="code" placeholder="Bet Code" required>
+  <button type="submit">Add Bet Code</button>
+</form>
+
+<hr>
+
+<h3>All VIP Bet Codes</h3>
+<div id="betCodesContainer"></div>
+
+  <script>
+    const form = document.getElementById('betForm');
+    const message = document.getElementById('message');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+
+      const response = await fetch('../backend/AddBetCode.php', {
+        method: 'POST',
+        body: formData
+      });
+
+      const result = await response.text();
+      message.textContent = result;
+      if (result.includes("successfully")) {
+        message.style.color = "lime";
+        form.reset();
+      } else {
+        message.style.color = "red";
+      }
+    });
+  </script>
+  <script src="../assets/js/admin-dashboard.js"></script>
+
+</body>
+</html>

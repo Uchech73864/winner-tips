@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Winner Tips - Bet Smarter, Win Bigger</title>
+<style>
+/* ===== Base Styles ===== */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #111;
+    color: #fff;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: #222;
+    color: #fff;
+    position: relative;
+    z-index: 1000;
+}
+
+.navbar .logo span {
+    color: gold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    padding: 5px 0;
+    font-weight: bold;
+}
+
+.nav-links a:hover {
+    color: gold;
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* ===== Mobile Navbar ===== */
+@media screen and (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        background-color: #222;
+    }
+
+    .nav-links a {
+        padding: 15px;
+        text-align: center;
+        border-top: 1px solid #444;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+}
+
+/* ===== Hero Section ===== */
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: url('assets/images/banner.jpg') no-repeat center/cover;
+    color: #fff;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.cta-btn {
+    padding: 12px 30px;
+    background: gold;
+    color: #222;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+/* ===== Bet Code Preview ===== */
+.preview {
+    padding: 60px 20px;
+    text-align: center;
+    background-color: #1a1a1a;
+}
+
+.preview h2 {
+    font-size: 32px;
+    margin-bottom: 40px;
+}
+
+.code-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.code-card {
+    background-color: #222;
+    padding: 20px;
+    border-radius: 10px;
+    width: 250px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+.code-card h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 24px;
+}
+
+.code-card p {
+    margin: 0 0 15px;
+}
+
+.view-btn {
+    padding: 10px 20px;
+    background: gold;
+    color: #222;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* ===== Footer ===== */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #222;
+    margin-top: 40px;
+    font-size: 14px;
+    color: #aaa;
+}
+.whatsapp-btn {
+    position: fixed;       /* stays in place while scrolling */
+    bottom: 20px;          /* distance from bottom */
+    right: 20px;           /* distance from right */
+    background-color: #25D366;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    transition: background 0.3s, transform 0.2s;
+    z-index: 1000;
+}
+
+.whatsapp-btn:hover {
+    background-color: #128C7E;
+    transform: scale(1.05);
+}
+.vip-code {
+  display: none;
+  color: gold;
+  background: #222;
+  padding: 10px;
+  border-radius: 5px;
+  margin-top: 10px;
+  animation: fadeIn 0.6s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<header class="navbar">
+    <div class="logo">🏆 Winner <span>Tips</span></div>
+
+    <div class="menu-toggle" id="menu-toggle">☰</div>
+
+    <nav class="nav-links" id="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="betcodes.html">Bet Codes</a>
+        <a href="livescore.html">Live Scores</a>
+        <a href="login.html" class="login-btn">Login</a>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <h1>Bet Smarter. Win Bigger.</h1>
+    <p>Get access to verified, winning bet codes updated daily.</p>
+    <a href="register.html" class="cta-btn">Join Now</a>
+</section>
+
+<!-- Bet Code Preview -->
+<section class="preview">
+    <h2>Today’s Hot Picks</h2>
+    <div class="code-container">
+        <div class="code-card">
+            <h3>VIP Combo</h3>
+            <p>Odds: 150</p>
+            <a href="login.html" class="view-btn">View Code</a>
+        </div>
+        <div class="code-card">
+            <h3>Weekend Special</h3>
+            <p>Odds: 30.75</p>
+            <a href="login.html" class="view-btn">View Code</a>
+        </div>
+        <div class="code-card">
+            <h3>Over 2.5 Picks</h3>
+            <p>Odds: 10</p>
+            <a href="login.html" class="view-btn">View Code</a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2025 Winner Tips. All rights reserved.</p>
+</footer>
+
+<!-- JS for mobile toggle -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('show');
+    });
+});
+</script>
+<!-- Other page content here -->
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/1234567890" target="_blank" class="whatsapp-btn">Chat on WhatsApp</a>
+
+</body>
+</html>

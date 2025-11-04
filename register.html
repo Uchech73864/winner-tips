@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register - Winner Tips</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+/* Page-specific register styles */
+body {
+    background-color: #111;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+.register-container {
+    max-width: 400px;
+    margin: 80px auto;
+    background-color: #222;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+
+.register-container h2 {
+    text-align: center;
+    color: gold;
+    margin-bottom: 30px;
+}
+
+.register-container label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.register-container input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    border: none;
+    font-size: 16px;
+}
+
+.register-container input:focus {
+    outline: 2px solid gold;
+}
+
+.register-container button {
+    width: 100%;
+    padding: 12px;
+    background-color: gold;
+    color: #222;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.register-container button:hover {
+    background-color: #fff700;
+    transform: scale(1.05);
+}
+
+.register-container p {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.register-container a {
+    color: gold;
+    text-decoration: none;
+}
+
+.register-container a:hover {
+    text-decoration: underline;
+}
+
+/* Navbar reuse */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: #222;
+    color: #fff;
+    position: relative;
+}
+
+.navbar .logo span { color: gold; }
+.nav-links { display: flex; gap: 20px; }
+.nav-links a { color: #fff; text-decoration: none; padding: 5px 0; font-weight: bold; }
+.nav-links a:hover, .nav-links a.active { color: gold; }
+
+.menu-toggle { display: none; font-size: 28px; cursor: pointer; }
+@media screen and (max-width: 768px) {
+    .menu-toggle { display: block; }
+    .nav-links { display: none; flex-direction: column; width: 100%; position: absolute; top: 60px; left: 0; background-color: #222; z-index: 1000; }
+    .nav-links a { padding: 15px; border-top: 1px solid #444; text-align: center; }
+    .nav-links.show { display: flex; }
+}
+
+/* Footer */
+footer { text-align: center; padding: 20px; background-color: #222; color: #fff; }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<header class="navbar">
+    <div class="logo">🏆 Winner <span>Tips</span></div>
+    <div class="menu-toggle" id="menu-toggle">☰</div>
+    <nav class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="betcodes.html">Bet Codes</a>
+        <a href="livescore.html">Live Scores</a>
+        <a href="login.html">Login</a>
+    </nav>
+</header>
+
+<!-- Register Form -->
+<div class="register-container">
+    <h2>Create Account</h2>
+    <form id="register-form" action="backend/register.php" method="POST">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="Enter username" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Enter email" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter password" required>
+
+        <label for="confirm-password">Confirm Password</label>
+        <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm password" required>
+
+        <button type="submit">Register</button>
+    </form>
+    <p>Already have an account? <a href="login.html">Login here</a></p>
+</div>
+
+<!-- Footer -->
+<footer>
+    <p>© 2025 Winner Tips. All rights reserved.</p>
+</footer>
+
+<!-- JS -->
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/auth.js"></script> <!-- Same auth.js can handle register logic -->
+</body>
+</html>

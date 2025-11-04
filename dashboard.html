@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Dashboard - Winner Tips</title>
+	<link rel="stylesheet" href="../assets/css/style.css">
+	<style>
+		body {
+			background-color: #111;
+			color: #fff;
+			font-family: Arial, sans-serif;
+			margin: 0;
+		}
+
+		/* Navbar */
+		.navbar {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 15px 20px;
+			background-color: #222;
+			color: #fff;
+			position: relative;
+		}
+
+		.navbar .logo span {
+			color: gold;
+		}
+
+		.nav-links {
+			display: flex;
+			gap: 20px;
+		}
+
+		.nav-links a {
+			color: #fff;
+			text-decoration: none;
+			padding: 5px 0;
+			font-weight: bold;
+		}
+
+		.nav-links a:hover,
+		.nav-links a.active {
+			color: gold;
+		}
+
+		.menu-toggle {
+			display: none;
+			font-size: 28px;
+			cursor: pointer;
+		}
+
+		@media screen and (max-width: 768px) {
+			.menu-toggle {
+				display: block;
+			}
+
+			.nav-links {
+				display: none;
+				flex-direction: column;
+				width: 100%;
+				position: absolute;
+				top: 60px;
+				left: 0;
+				background-color: #222;
+				z-index: 1000;
+			}
+
+			.nav-links a {
+				padding: 15px;
+				border-top: 1px solid #444;
+				text-align: center;
+			}
+
+			.nav-links.show {
+				display: flex;
+			}
+		}
+
+		/* Dashboard Container */
+		.dashboard-container {
+			max-width: 1200px;
+			margin: 40px auto;
+			padding: 0 20px;
+		}
+
+		/* Sections */
+		section {
+			margin-bottom: 40px;
+		}
+
+		h2 {
+			color: gold;
+			text-align: center;
+			margin-bottom: 20px;
+		}
+
+		/* Profile Panel */
+		.profile-panel {
+			background-color: #222;
+			padding: 20px;
+			border-radius: 10px;
+			text-align: center;
+			margin-bottom: 30px;
+		}
+
+		.profile-panel h3 {
+			margin: 0 0 10px;
+		}
+
+		.profile-panel p {
+			margin: 5px 0;
+		}
+
+		.profile-panel button {
+			padding: 8px 16px;
+			margin-top: 10px;
+			background: gold;
+			color: #222;
+			border: none;
+			border-radius: 5px;
+			cursor: pointer;
+		}
+
+		.profile-panel button:hover {
+			background: #fff700;
+		}
+
+		/* VIP Bet Cards */
+		.code-container {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 20px;
+		}
+
+		.code-card {
+			background-color: #222;
+			padding: 20px;
+			border-radius: 10px;
+			width: 250px;
+			text-align: center;
+			box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+		}
+
+		.code-card h3 {
+			margin: 0 0 10px;
+			color: gold;
+		}
+
+		.code-card p {
+			margin: 0 0 10px;
+		}
+
+		.view-btn {
+			padding: 10px 20px;
+			background: gold;
+			color: #222;
+			text-decoration: none;
+			border-radius: 5px;
+			font-weight: bold;
+			transition: transform 0.2s, background 0.3s;
+		}
+
+		.view-btn:hover {
+			background: #fff700;
+			transform: scale(1.05);
+		}
+
+		/* Recent Wins */
+		.recent-wins {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 20px;
+		}
+
+		.win-card {
+			background-color: #222;
+			padding: 15px;
+			border-radius: 10px;
+			width: 200px;
+			text-align: center;
+			box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+		}
+
+		.win-card img {
+			width: 100%;
+			border-radius: 8px;
+			margin-bottom: 10px;
+			object-fit: cover;
+			height: 120px;
+		}
+
+		.win-card p {
+			margin: 5px 0;
+		}
+
+		/* Mobile */
+		@media screen and (max-width: 768px) {
+
+			.code-container,
+			.recent-wins {
+				flex-direction: column;
+				align-items: center;
+			}
+		}
+
+		/* Footer */
+		footer {
+			text-align: center;
+			padding: 20px;
+			background-color: #222;
+			color: #fff;
+		}
+	</style>
+</head>
+
+<body> <!-- Navbar -->
+	<header class="navbar">
+		<div class="logo">🏆 Winner <span>Tips</span></div>
+		<div class="menu-toggle" id="menu-toggle">☰</div>
+		<nav class="nav-links" id="nav-links"> <a href="index.html">Home</a> <a href="betcodes.html">Bet
+				Codes</a> <a href="livescore.html">Live Scores</a> <a href="dashboard.html"
+				class="active">Dashboard</a> <a href="login.html" id="logout-btn">Logout</a> </nav>
+	</header>
+	<div class="dashboard-container"> <!-- Profile Panel -->
+		<section class="profile-panel">
+			<h3>Welcome, <span id="username-display">User</span></h3>
+			<p>Email: <span id="email-display">user@example.com</span></p> <button
+				id="edit-profile-btn">Edit Profile</button>
+		</section> <!-- VIP Bet Codes -->
+		<section>
+			<h2>VIP Bets</h2>
+			<div class="code-container" id="vip-bets"> <!-- JS dynamically inserts VIP bets --> </div>
+		</section> <!-- Recent Wins -->
+		<section>
+			<h2>Recent Wins</h2>
+			<div class="recent-wins" id="recent-wins">
+				<!-- JS dynamically inserts recent wins with images --> </div>
+		</section> <!-- Live Scores Placeholder -->
+		<section>
+			<h2>Live Scores</h2>
+			<div class="code-container" id="live-scores">
+				<p style="color: #aaa; text-align:center;">Live scores will appear here...</p>
+			</div>
+		</section>
+	</div> <!-- Footer -->
+	<footer>
+		<p>© 2025 Winner Tips. All rights reserved.</p>
+	</footer> <!-- JS -->
+	<script src="../assets/js/main.js"></script>
+	<script src="../assets/js/auth.js"></script>
+	<script> // Navbar toggle const menuToggle = document.getElementById('menu-toggle'); const navLinks = document.getElementById('nav-links'); menuToggle.addEventListener('click', () => navLinks.classList.toggle('show')); // Display logged-in user const users = JSON.parse(localStorage.getItem('users')) || []; const lastUser = users[users.length - 1]; if(lastUser) { document.getElementById('username-display').textContent = lastUser.username; document.getElementById('email-display').textContent = lastUser.email; } // Logout const logoutBtn = document.getElementById('logout-btn'); logoutBtn.addEventListener('click', () => { alert('Logged out!'); window.location.href = 'login.html'; }); // VIP Bets with price const vipBets = [ { name: "Double correct score", odds: 150, price: "₦30,000" }, { name: "Weekend Special", odds: 30.50, price: "₦7,000" }, { name: "Over 2.5 Picks", odds: 15.50, price: "₦5,000" } ]; const vipContainer = document.getElementById('vip-bets'); vipBets.forEach(bet => { const card = document.createElement('div'); card.classList.add('code-card'); card.innerHTML = <div class="code-card"> <h3>Double correct score</h3> <p>Odds: 150</p> <p>Price: ₦30,000</p> <a href="#" class="view-btn" data-id="1" data-price="10">Buy Now</a> </div> <div class="code-card"> <h3>Weekend Special</h3> <p>Odds: 30.50</p> <p>Price: ₦7,000</p> <a href="#" class="view-btn" data-id="2" data-price="15">Buy Now</a> </div> <div class="code-card"> <h3>Over 2.5 Picks</h3> <p>Odds: 15.50</p> <p>Price: ₦5,000</p> <a href="#" class="view-btn" data-id="3" data-price="5">Buy Now</a> </div> ; ; vipContainer.appendChild(card); }); // Recent Wins with images const recentWins = [ { name: "VIP Combo", amount: "$120", img: "../assets/images/win1.jpg" }, { name: "Weekend Special", amount: "$75", img: "../assets/images/win2.jpg" }, { name: "Over 2.5 Picks", amount: "$56", img: "../assets/images/win3.jpg" } ]; const winContainer = document.getElementById('recent-wins'); recentWins.forEach(win => { const winCard = document.createElement('div'); winCard.classList.add('win-card'); winCard.innerHTML = <img src="${win.img}" alt="${win.name}"> <p>${win.name}</p> <p>Won: ${win.amount}</p> ; winContainer.appendChild(winCard); }); // Edit profile button const editBtn = document.getElementById('edit-profile-btn'); editBtn.addEventListener('click', () => alert('Profile editing coming soon!')); <script src="../assets/js/main.js"></script>
+	<script src="../assets/js/auth.js"></script>
+	<script src="../assets/js/dashboard.js"></script>
+	<script src="https://js.paystack.co/v1/inline.js"></script>
+	<script src="../assets/js/payment.js"></script>
+	<script src="https://js.paystack.co/v1/inline.js"></script>
+	<script src="../assets/js/payment.js"></script>
+	<script>
+function loadBetCodes() {
+    fetch("backend/getbetCodes.php")
+    .then(res => res.json())
+    .then(data => {
+        const container = document.getElementById("betCodesContainer");
+        container.innerHTML = "";
+
+        data.forEach(item => {
+            container.innerHTML += `
+            <div class="bet-card">
+                <h3>${item.plan_name}</h3>
+                <p><strong>Odds:</strong> ${item.odds}</p>
+                <p><strong>Price:</strong> ₦${item.price}</p>
+                <button class="buy-btn" onclick="payNow(${item.id}, ${item.price}, '${item.code}')">
+                    Buy Now
+                </button>
+            </div>`;
+        });
+    });
+}
+
+window.onload = loadBetCodes;
+</script>
+</body>
+
+</html>
